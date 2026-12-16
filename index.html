@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>មេខលា ម៉ាត — ប្រព័ន្ធគ្រប់គ្រងការលក់</title>
+<meta name="theme-color" content="#6e1d1d">
+<meta name="description" content="ប្រព័ន្ធគ្រប់គ្រងការលក់ គិតលុយ វិក្កយបត្រ និងរបាយការណ៍ បែបខ្មែរ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236e1d1d'/%3E%3Cpath d='M32 10l4 9h-8zM23 23l3 6h-6zM41 23l3 6h-6zM19 33h26v4H19zM15 41h34v11H15z' fill='%23e8c876'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__pattern" aria-hidden="true"></div>
+    <a class="brand" href="#/pos">
+      <div class="brand__mark">
+        <svg viewBox="0 0 80 48" aria-hidden="true"><g fill="currentColor">
+          <path d="M40 2c2.6 6.5 4.4 8.6 4.4 12.5H35.6C35.6 10.6 37.4 8.5 40 2z"/>
+          <path d="M27 12c1.8 4.6 3.1 5.8 3.1 8.6H23.9C23.9 17.8 25.2 16.6 27 12z"/>
+          <path d="M53 12c1.8 4.6 3.1 5.8 3.1 8.6h-6.2c0-2.8 1.3-4 3.1-8.6z"/>
+          <rect x="24" y="21" width="32" height="4" rx="1"/>
+          <rect x="18" y="25" width="44" height="5" rx="1"/>
+          <rect x="12" y="30" width="56" height="6" rx="1"/>
+          <rect x="7" y="36" width="66" height="10" rx="1"/>
+        </g></svg>
+      </div>
+      <div class="brand__text">
+        <span class="brand__name" id="brandName">មេខលា ម៉ាត</span>
+        <span class="brand__sub">MEKHALA MART</span>
+      </div>
+    </a>
+
+    <nav class="nav" id="sideNav" aria-label="ម៉ឺនុយមេ"></nav>
+
+    <div class="sidebar__foot">
+      <svg class="sidebar__temple" viewBox="0 0 120 40" aria-hidden="true"><g fill="currentColor">
+        <path d="M60 4l3 8h-6zM50 12l2.4 6h-4.8zM70 12l2.4 6h-4.8z"/>
+        <rect x="46" y="19" width="28" height="3.5" rx="1"/>
+        <rect x="40" y="23" width="40" height="4" rx="1"/>
+        <rect x="33" y="27.5" width="54" height="5" rx="1"/>
+        <rect x="25" y="33" width="70" height="5" rx="1"/>
+      </g></svg>
+      <div>ប្រព័ន្ធគ្រប់គ្រងការលក់ · v1.0</div>
+      <div>រចនាប័ទ្មខ្មែរ · សាងដោយស្នេហ៍ជាតិ</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn topbar__menu" id="menuBtn" aria-label="បើកម៉ឺនុយ">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="topbar__title">
+        <h1 id="pageTitle">គិតលុយ</h1>
+        <p id="pageSub">ជ្រើសរើសទំនិញ និងចេញវិក្កយបត្រ</p>
+      </div>
+      <div class="topbar__spacer"></div>
+      <div class="topbar__date" id="todayChip"></div>
+      <div class="topbar__user">
+        <span class="topbar__avatar" id="userAvatar">ស</span>
+        <span class="topbar__usertext">
+          <strong id="cashierName">សុខ ដារា</strong>
+          <small>អ្នកគិតលុយ</small>
+        </span>
+      </div>
+    </header>
+
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal__head">
+    <div>
+      <h2 id="modalTitle">ចំណងជើង</h2>
+      <p id="modalSub"></p>
+    </div>
+    <button class="icon-btn modal__close" id="modalClose" aria-label="បិទ">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="modal__body" id="modalBody"></div>
+  <div class="modal__foot" id="modalFoot"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="print-area" id="printArea" aria-hidden="true"></div>
+
+<script src="js/db.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pos.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/people.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
